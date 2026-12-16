@@ -1,0 +1,14 @@
+bucket_definitions:
+  user_data:
+    parameters: SELECT token_parameters.user_id() as user_id
+    data:
+      - SELECT * FROM goals WHERE user_id = bucket.user_id
+      - SELECT * FROM tasks WHERE user_id = bucket.user_id
+      - SELECT * FROM habits WHERE user_id = bucket.user_id
+      - SELECT * FROM habit_logs WHERE user_id = bucket.user_id
+      - SELECT * FROM prayer_logs WHERE user_id = bucket.user_id
+      - SELECT * FROM fasting_logs WHERE user_id = bucket.user_id
+      - SELECT * FROM transactions WHERE user_id = bucket.user_id
+      - SELECT * FROM budgets WHERE user_id = bucket.user_id
+      - SELECT * FROM notes WHERE user_id = bucket.user_id
+      - SELECT * FROM health_logs WHERE user_id = bucket.user_id
